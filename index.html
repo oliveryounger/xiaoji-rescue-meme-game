@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>别艾特王哥，先救鸡</title>
+  <meta name="description" content="30 秒手机竖屏 meme 小游戏：把小鸡求助帖从玩梗热搜救回来。">
+  <meta name="theme-color" content="#11140f">
+  <meta property="og:title" content="别艾特王哥，先救鸡">
+  <meta property="og:description" content="30 秒鸡舍弹幕急救局，救援、降噪、二创三键分流。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone-shell" aria-label="别艾特王哥，先救鸡">
+    <section class="game-card">
+      <header class="hud">
+        <div class="brand">
+          <span>小鸡主理人危机</span>
+          <h1>别艾特王哥<br>先救鸡</h1>
+        </div>
+        <div class="timer">
+          <span>剩余</span>
+          <strong id="timeValue">30</strong>
+        </div>
+      </header>
+
+      <section class="meters" aria-live="polite">
+        <div class="meter rescue">
+          <span>救援</span>
+          <b id="rescueValue">60</b>
+          <i><em id="rescueBar"></em></i>
+        </div>
+        <div class="meter viral">
+          <span>热梗</span>
+          <b id="viralValue">20</b>
+          <i><em id="viralBar"></em></i>
+        </div>
+        <div class="meter combo">
+          <span>连击</span>
+          <b id="comboValue">0</b>
+          <i><em id="comboBar"></em></i>
+        </div>
+      </section>
+
+      <section class="arena-wrap">
+        <canvas id="gameCanvas" width="430" height="620" aria-label="鸡舍弹幕游戏画面"></canvas>
+        <div id="toast" class="toast" aria-live="polite"></div>
+        <div id="startOverlay" class="start-overlay">
+          <div class="start-panel">
+            <p class="eyebrow">30 秒一局 · 单手可玩</p>
+            <h2>把弹幕丢到正确去处</h2>
+            <div class="mini-rules">
+              <span class="good">救援</span>
+              <span class="quiet">降噪</span>
+              <span class="meme">二创</span>
+            </div>
+            <p>实用建议进救援，跑偏团建要降噪，温和梗图才拿去二创。热度满了但救援掉光会翻车。</p>
+            <button id="startBtn" class="start-btn" type="button">开局值班</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bucket-row" aria-label="分流按钮">
+        <button class="bucket rescue" data-choice="aid" type="button">
+          <span>救援</span>
+          <strong>清单置顶</strong>
+        </button>
+        <button class="bucket quiet" data-choice="quiet" type="button">
+          <span>降噪</span>
+          <strong>别盖原帖</strong>
+        </button>
+        <button class="bucket meme" data-choice="meme" type="button">
+          <span>二创</span>
+          <strong>带救援梗</strong>
+        </button>
+      </section>
+
+      <section class="skill-row">
+        <button id="meetingBtn" class="skill-btn" type="button" disabled>
+          <span>王哥班会</span>
+          <strong id="feverValue">0%</strong>
+        </button>
+        <button id="shareBtn" class="share-btn" type="button" disabled>分享战报</button>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="resultDialog" class="result-dialog">
+    <form method="dialog" class="result-panel">
+      <p class="eyebrow">本局战报</p>
+      <h2 id="resultTitle">鸡舍值班结束</h2>
+      <p id="resultBody">结算中</p>
+      <div class="score-grid">
+        <div><span>救援</span><strong id="finalRescue">0</strong></div>
+        <div><span>热梗</span><strong id="finalViral">0</strong></div>
+        <div><span>连击</span><strong id="finalCombo">0</strong></div>
+        <div><span>总分</span><strong id="finalScore">0</strong></div>
+      </div>
+      <div class="dialog-actions">
+        <button id="copyBtn" class="primary" type="button">复制文案</button>
+        <button id="posterBtn" type="button">下载海报</button>
+        <button id="againBtn" value="again" type="submit">再玩一局</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
